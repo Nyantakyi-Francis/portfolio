@@ -112,16 +112,54 @@
                         </a>
                     </div>
                 </div>
-                <div class="hero-image reveal-right">
+                <div class="hero-image reveal-right" id="hero-portraits" role="region"
+                    aria-roledescription="carousel" aria-labelledby="hero-portraits-label">
+                    <p class="sr-only" id="hero-portraits-label">
+                        Portraits of Francis Nyantakyi. The portrait changes every 15 seconds.
+                    </p>
                     <div class="avatar-ring">
-                        <picture>
-                            <source srcset="images/francis-nyantakyi-software-developer.avif" type="image/avif" />
-                            <source srcset="images/francis-nyantakyi-software-developer.webp" type="image/webp" />
-                            <img src="images/francis-nyantakyi-software-developer.jpg"
-                                alt="Francis Nyantakyi, software developer and educator based in Ghana"
-                                class="avatar-img" width="260" height="260" />
-                        </picture>
+                        <div class="avatar-slide is-active" data-hero-portrait role="group"
+                            aria-roledescription="slide" aria-label="Portrait 1 of 3" aria-hidden="false">
+                            <picture>
+                                <source srcset="images/francis-nyantakyi-software-developer.avif" type="image/avif" />
+                                <source srcset="images/francis-nyantakyi-software-developer.webp" type="image/webp" />
+                                <img src="images/francis-nyantakyi-software-developer.jpg"
+                                    alt="Francis Nyantakyi, software developer and educator based in Ghana"
+                                    class="avatar-img" width="260" height="260" />
+                            </picture>
+                        </div>
+                        <div class="avatar-slide" data-hero-portrait role="group"
+                            aria-roledescription="slide" aria-label="Portrait 2 of 3" aria-hidden="true">
+                            <picture>
+                                <img src="images/francis-nyantakyi-professional-portrait.jpg"
+                                    alt="Professional studio portrait of Francis Nyantakyi wearing a blue shirt"
+                                    class="avatar-img" width="260" height="260" />
+                            </picture>
+                        </div>
+                        <div class="avatar-slide" data-hero-portrait role="group"
+                            aria-roledescription="slide" aria-label="Portrait 3 of 3" aria-hidden="true">
+                            <picture>
+                                <img src="images/francis-nyantakyi-seated-portrait.webp"
+                                    alt="Francis Nyantakyi seated indoors in Ghana wearing sunglasses"
+                                    class="avatar-img" width="260" height="260" />
+                            </picture>
+                        </div>
                     </div>
+                    <div class="hero-carousel-controls">
+                        <button type="button" class="hero-carousel-toggle" data-hero-carousel-toggle
+                            aria-pressed="false">
+                            Pause photos
+                        </button>
+                        <div class="hero-carousel-indicators" role="group" aria-label="Choose a portrait">
+                            <button type="button" class="hero-carousel-dot is-active" data-hero-indicator="0"
+                                aria-label="Show portrait 1" aria-current="true"></button>
+                            <button type="button" class="hero-carousel-dot" data-hero-indicator="1"
+                                aria-label="Show portrait 2" aria-current="false"></button>
+                            <button type="button" class="hero-carousel-dot" data-hero-indicator="2"
+                                aria-label="Show portrait 3" aria-current="false"></button>
+                        </div>
+                    </div>
+                    <p class="sr-only" id="hero-portraits-status" aria-live="polite" aria-atomic="true"></p>
                     <p class="hero-badge">
                         <i data-lucide="map-pin" class="icon-xs" aria-hidden="true"></i>
                         <span>Ghana, West Africa</span>
@@ -232,70 +270,6 @@
             </div>
         </div>
     </section>
-    <section class="section photo-gallery-section" id="gallery" aria-labelledby="gallery-heading">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <p class="section-eyebrow">Photo Gallery</p>
-                <h2 class="section-title" id="gallery-heading">Francis Nyantakyi</h2>
-                <p class="section-intro">Professional and personal portraits of Francis Nyantakyi, a full-stack
-                    developer and educator based in Ghana.</p>
-            </div>
-
-            <div class="photo-gallery reveal-up" id="photo-gallery" role="region"
-                aria-roledescription="carousel" aria-label="Portraits of Francis Nyantakyi">
-                <div class="photo-gallery-track">
-                    <figure class="photo-slide is-active" data-photo-slide aria-hidden="false">
-                        <img src="images/francis-nyantakyi-software-developer.jpg"
-                            alt="Francis Nyantakyi standing outdoors in Ghana with a red book"
-                            width="810" height="1080" loading="eager" />
-                        <figcaption>
-                            <strong>Francis Nyantakyi, software developer and educator</strong>
-                            <span>Outdoor professional portrait in Ghana.</span>
-                        </figcaption>
-                    </figure>
-                    <figure class="photo-slide" data-photo-slide aria-hidden="true">
-                        <img src="images/francis-nyantakyi-professional-portrait.jpg"
-                            alt="Professional studio portrait of Francis Nyantakyi wearing a blue shirt"
-                            width="863" height="1080" loading="lazy" />
-                        <figcaption>
-                            <strong>Francis Nyantakyi</strong>
-                            
-                        </figcaption>
-                    </figure>
-                    <figure class="photo-slide" data-photo-slide aria-hidden="true">
-                        <img src="images/francis-nyantakyi-seated-portrait.webp"
-                            alt="Francis Nyantakyi seated indoors in Ghana wearing sunglasses"
-                            width="763" height="979" loading="lazy" />
-                        <figcaption>
-                            <strong>Francis Nyantakyi</strong>
-                           
-                        </figcaption>
-                    </figure>
-                </div>
-
-                <div class="photo-gallery-controls">
-                    <button type="button" class="photo-gallery-arrow" data-gallery-previous
-                        aria-label="Show previous portrait">
-                        <i data-lucide="chevron-left" aria-hidden="true"></i>
-                    </button>
-                    <div class="photo-gallery-indicators" role="group" aria-label="Choose a portrait">
-                        <button type="button" class="photo-gallery-dot is-active" data-gallery-indicator="0"
-                            aria-label="Show portrait 1" aria-current="true"></button>
-                        <button type="button" class="photo-gallery-dot" data-gallery-indicator="1"
-                            aria-label="Show portrait 2" aria-current="false"></button>
-                        <button type="button" class="photo-gallery-dot" data-gallery-indicator="2"
-                            aria-label="Show portrait 3" aria-current="false"></button>
-                    </div>
-                    <button type="button" class="photo-gallery-arrow" data-gallery-next
-                        aria-label="Show next portrait">
-                        <i data-lucide="chevron-right" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <p class="sr-only" id="photo-gallery-status" aria-live="polite">Portrait 1 of 3</p>
-            </div>
-        </div>
-    </section>
-
     <section class="section section-dark" id="projects" aria-labelledby="projects-heading">
         <div class="container">
             <div class="section-header reveal-up">
@@ -368,8 +342,8 @@
                 </div>
             </div>
 
-            <div class="projects-list" role="list">
-                <article class="project-item project-item--case-study reveal-up" role="listitem"
+            <div class="projects-list">
+                <article class="project-item project-item--case-study reveal-up"
                     id="project-student-performance" data-cats="web data"
                     data-title="Student Performance Analytics Dashboard">
                     <div class="project-meta">
@@ -413,7 +387,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--case-study reveal-up" role="listitem" id="project-math-quiz"
+                <article class="project-item project-item--case-study reveal-up" id="project-math-quiz"
                     data-cats="web fullstack" data-title="Math Quiz Portal">
                     <div class="project-meta">
                         <img class="project-screenshot" src="images/projects/math-quiz.webp"
@@ -460,7 +434,7 @@
                     <h3>Additional projects and experiments</h3>
                 </div>
 
-                <article class="project-item project-item--compact reveal-up" role="listitem" id="project-data-insights"
+                <article class="project-item project-item--compact reveal-up" id="project-data-insights"
                     data-cats="web data" data-title="Data Insights Web App">
                     <div class="project-meta">
                         <div class="project-thumb" aria-hidden="true">
@@ -495,7 +469,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--compact reveal-up" role="listitem"
+                <article class="project-item project-item--compact reveal-up"
                     id="project-marvelous-touch" data-cats="web ngo" data-title="Marvelous Touch Foundation">
                     <div class="project-meta">
                         <div class="project-thumb" aria-hidden="true">
@@ -537,7 +511,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--compact reveal-up" role="listitem" id="project-geosphere"
+                <article class="project-item project-item--compact reveal-up" id="project-geosphere"
                     data-cats="web" data-title="GeoSphere">
                     <div class="project-meta">
                         <div class="project-thumb" aria-hidden="true">
@@ -578,7 +552,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--compact reveal-up" role="listitem" id="project-stories"
+                <article class="project-item project-item--compact reveal-up" id="project-stories"
                     data-cats="web" data-title="Stories">
                     <div class="project-meta">
                         <div class="project-thumb" aria-hidden="true">
@@ -617,7 +591,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--case-study reveal-up" role="listitem"
+                <article class="project-item project-item--case-study reveal-up"
                     id="project-royal-hall" data-cats="web fullstack" data-title="Royal Hall">
                     <div class="project-meta">
                         <img class="project-screenshot" src="images/projects/royal-hall.webp"
@@ -655,7 +629,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--case-study reveal-up" role="listitem"
+                <article class="project-item project-item--case-study reveal-up"
                     id="project-prestige-drinks" data-cats="web fullstack" data-title="Prestige Drinks">
                     <div class="project-meta">
                         <img class="project-screenshot" src="images/projects/prestige-drinks.webp"
@@ -693,7 +667,7 @@
                     </div>
                 </article>
 
-                <article class="project-item project-item--compact reveal-up" role="listitem" id="project-secureguard"
+                <article class="project-item project-item--compact reveal-up" id="project-secureguard"
                     data-cats="desktop" data-title="SecureGuard File Encryption Tool">
                     <div class="project-meta">
                         <div class="project-thumb" aria-hidden="true">

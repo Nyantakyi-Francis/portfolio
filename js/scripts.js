@@ -18,18 +18,16 @@
   const navLinks = document.querySelectorAll('.nav-link');
   const burger = document.getElementById('nav-burger');
   const navMenu = document.getElementById('nav-links');
-  const photoGallery = document.getElementById('photo-gallery');
+  const heroPortraits = document.getElementById('hero-portraits');
 
-  if (photoGallery) {
-    const slides = Array.from(photoGallery.querySelectorAll('[data-photo-slide]'));
-    const indicators = Array.from(photoGallery.querySelectorAll('[data-gallery-indicator]'));
-    const previousButton = photoGallery.querySelector('[data-gallery-previous]');
-    const nextButton = photoGallery.querySelector('[data-gallery-next]');
-    const status = document.getElementById('photo-gallery-status');
+  if (heroPortraits) {
+    const slides = Array.from(heroPortraits.querySelectorAll('[data-hero-portrait]'));
+    const indicators = Array.from(heroPortraits.querySelectorAll('[data-hero-indicator]'));
+    const toggleButton = heroPortraits.querySelector('[data-hero-carousel-toggle]');
+    const status = document.getElementById('hero-portraits-status');
     let activeIndex = 0;
     let autoplayId = null;
-    let pointerPaused = false;
-    let focusPaused = false;
+    let userPaused = prefersReducedMotion;
 
     function showSlide(index, announce = false) {
       activeIndex = (index + slides.length) % slides.length;
@@ -46,9 +44,8 @@
         indicator.setAttribute('aria-current', String(isActive));
       });
 
-      if (status) {
-        status.textContent = `Portrait ${activeIndex + 1} of ${slides.length}`;
-        status.setAttribute('aria-live', announce ? 'polite' : 'off');
+      if (announce && status) {
+        status.textContent = `Showing portrait ${activeIndex + 1} of ${slides.length}.`;
       }
     }
 
@@ -61,65 +58,36 @@
 
     function startAutoplay() {
       stopAutoplay();
-      if (!prefersReducedMotion && !pointerPaused && !focusPaused && !document.hidden) {
+      if (!userPaused && !document.hidden && slides.length > 1) {
         autoplayId = window.setInterval(() => showSlide(activeIndex + 1), 5000);
       }
     }
 
-    function selectSlide(index) {
-      showSlide(index, true);
-      startAutoplay();
+    function updateToggleButton() {
+      if (!toggleButton) {
+        return;
+      }
+
+      toggleButton.textContent = userPaused ? 'Play photos' : 'Pause photos';
+      toggleButton.setAttribute('aria-pressed', String(userPaused));
     }
 
-    previousButton?.addEventListener('click', () => selectSlide(activeIndex - 1));
-    nextButton?.addEventListener('click', () => selectSlide(activeIndex + 1));
+    toggleButton?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updateToggleButton();
+      startAutoplay();
+    });
 
     indicators.forEach((indicator) => {
       indicator.addEventListener('click', () => {
-        selectSlide(Number(indicator.dataset.galleryIndicator));
-      });
-    });
-
-    photoGallery.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        selectSlide(activeIndex - 1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        selectSlide(activeIndex + 1);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        selectSlide(0);
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        selectSlide(slides.length - 1);
-      }
-    });
-
-    photoGallery.addEventListener('mouseenter', () => {
-      pointerPaused = true;
-      stopAutoplay();
-    });
-
-    photoGallery.addEventListener('mouseleave', () => {
-      pointerPaused = false;
-      startAutoplay();
-    });
-
-    photoGallery.addEventListener('focusin', () => {
-      focusPaused = true;
-      stopAutoplay();
-    });
-
-    photoGallery.addEventListener('focusout', (event) => {
-      if (!photoGallery.contains(event.relatedTarget)) {
-        focusPaused = false;
+        showSlide(Number(indicator.dataset.heroIndicator), true);
         startAutoplay();
-      }
+      });
     });
 
     document.addEventListener('visibilitychange', startAutoplay);
     showSlide(0);
+    updateToggleButton();
     startAutoplay();
   }
 

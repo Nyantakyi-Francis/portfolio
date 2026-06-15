@@ -515,6 +515,26 @@ body::before {
     flex-shrink: 0;
 }
 
+.avatar-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s var(--ease), visibility 0.8s;
+}
+
+.avatar-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.avatar-slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .avatar-ring::before {
     content: '';
     position: absolute;
@@ -540,12 +560,68 @@ body::before {
 }
 
 .avatar-img {
-    position: relative;
-    z-index: 1;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
+}
+
+.hero-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.hero-carousel-toggle {
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border-hi);
+    border-radius: 999px;
+    color: var(--text-1);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.hero-carousel-indicators {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.hero-carousel-dot {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.hero-carousel-dot::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid var(--text-2);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.hero-carousel-dot.is-active::before {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.hero-carousel-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.hero-carousel-toggle:focus-visible,
+.hero-carousel-dot:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .hero-badge {
