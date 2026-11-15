@@ -37,6 +37,10 @@ portfolio-1/
 - Styling + layout: `css/styles.css`
 - Interactions + animations: `js/scripts.js`
 
+## Tableau preview
+The Education Data Visualizations row links to [Francis Nyantakyi's Tableau Public profile](https://public.tableau.com/app/profile/francis.nyantakyi/vizzes).
+Its local preview, `images/projects/tableau-education.webp`, is a WebP conversion of the [published Junyi Maths Practice dashboard image](https://public.tableau.com/static/images/Ju/Junyi_Maths_Practice/Mathspractice/1.png), retrieved on 15 November 2026. It does not require a live Tableau embed to load.
+
 ## Contact
 - Email: `nyantakyifrancis54@gmail.com`
 - GitHub: `https://github.com/nyantakyi-francis`
